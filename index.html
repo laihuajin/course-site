@@ -2,8 +2,23 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>课程笔记</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e293b">
+<meta name="description" content="AI Agent 课程学习笔记（Python / LangGraph / LangChain / RAG 等）">
+
+<!-- iOS 专属：Safari 不认 manifest，需单独声明 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="课程笔记">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<!-- 桌面浏览器标签页图标 -->
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/highlight-theme.css">
 <script src="assets/marked.min.js"></script>
@@ -228,6 +243,34 @@ async function init() {
   $('drawerMask').addEventListener('click', e => { if (e.target === e.currentTarget) closeDrawer(); });
 }
 init();
+
+/* ---------- PWA: 注册 Service Worker ---------- */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(reg => {
+        // 检测到新版本 SW 时，提示并在下次切换时生效
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              console.log('[PWA] 新版本已下载，关闭所有标签页后生效');
+            }
+          });
+        });
+      })
+      .catch(err => console.warn('[PWA] Service Worker 注册失败:', err));
+  });
+}
+
+/* ---------- PWA: 网络状态提示 ---------- */
+window.addEventListener('offline', () => {
+  console.info('[PWA] 已离线，正在使用缓存内容');
+});
+window.addEventListener('online', () => {
+  console.info('[PWA] 已恢复联网');
+});
 </script>
 </body>
 </html>

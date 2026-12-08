@@ -1586,14 +1586,209 @@
   {
     "id": "fde-business",
     "title": "FDE项目：商机智航-企业数据资产价值重塑",
-    "teacher": "待定",
-    "crumb": "AI大全栈 / 待定 / FDE项目",
-    "available": false,
+    "teacher": "袁进",
+    "crumb": "AI大全栈 / AI / FDE项目：商机智航",
+    "available": true,
     "chapters": [
       {
         "no": 1,
-        "title": "待定",
-        "note": null
+        "title": "什么是FDE",
+        "note": "notes/fde-business/01-什么是FDE.md"
+      },
+      {
+        "no": 2,
+        "title": "什么是本体",
+        "note": "notes/fde-business/02-什么是本体.md"
+      },
+      {
+        "no": 3,
+        "title": "本体数据建模",
+        "note": "notes/fde-business/03-本体数据建模.md"
+      },
+      {
+        "no": 4,
+        "title": "本体存储方案",
+        "note": "notes/fde-business/04-本体存储方案.md"
+      },
+      {
+        "no": 5,
+        "title": "GraphDB",
+        "note": "notes/fde-business/05-GraphDB.md"
+      },
+      {
+        "no": 6,
+        "title": "GraphDB API",
+        "note": "notes/fde-business/06-GraphDB API.md"
+      },
+      {
+        "no": 7,
+        "title": "Agent接入本体查询",
+        "note": "notes/fde-business/07-Agent接入本体查询.md"
+      },
+      {
+        "no": 8,
+        "title": "定义本体更新工作流",
+        "note": "notes/fde-business/08-定义本体更新工作流.md"
+      },
+      {
+        "no": 9,
+        "title": "交互式卡片",
+        "note": "notes/fde-business/09-交互式卡片.md"
+      },
+      {
+        "no": 10,
+        "title": "接收交互式回调",
+        "note": "notes/fde-business/10-接收交互式回调.md"
+      },
+      {
+        "no": 11,
+        "title": "在飞书中对接工作流",
+        "note": "notes/fde-business/11-在飞书中对接工作流.md"
+      },
+      {
+        "no": 12,
+        "title": "Agent接入工作流",
+        "note": "notes/fde-business/12-Agent接入工作流.md"
+      },
+      {
+        "no": 13,
+        "title": "区分消息类型",
+        "note": "notes/fde-business/13-区分消息类型.md"
+      },
+      {
+        "no": 14,
+        "title": "Agent主动推送消息",
+        "note": "notes/fde-business/14-Agent主动推送消息.md"
+      },
+      {
+        "no": 15,
+        "title": "非阻塞式询问",
+        "note": "notes/fde-business/15-非阻塞式询问.md"
+      },
+      {
+        "no": 16,
+        "title": "多模态消息",
+        "note": "notes/fde-business/16-多模态消息.md"
+      },
+      {
+        "no": 17,
+        "title": "表单消息",
+        "note": "notes/fde-business/17-表单消息.md"
+      },
+      {
+        "no": 18,
+        "title": "生成报价方案",
+        "note": "notes/fde-business/18-生成报价方案.md"
+      },
+      {
+        "no": 19,
+        "title": "填补信息缺口",
+        "note": "notes/fde-business/19-填补信息缺口.md"
+      },
+      {
+        "no": 20,
+        "title": "完整报价方案工作流",
+        "note": "notes/fde-business/20-完整报价方案工作流.md"
+      },
+      {
+        "no": 21,
+        "title": "工作流总结",
+        "note": "notes/fde-business/21-工作流总结.md"
+      },
+      {
+        "no": 22,
+        "title": "生产级记忆系统设计",
+        "note": "notes/fde-business/22-生产级记忆系统设计.md"
+      },
+      {
+        "no": 23,
+        "title": "原始消息归档",
+        "note": "notes/fde-business/23-原始消息归档.md"
+      },
+      {
+        "no": 24,
+        "title": "分层记忆提取",
+        "note": "notes/fde-business/24-分层记忆提取.md"
+      },
+      {
+        "no": 25,
+        "title": "实现记忆中间件",
+        "note": "notes/fde-business/25-实现记忆中间件.md"
+      },
+      {
+        "no": 26,
+        "title": "Agent开发的核心逻辑",
+        "note": "notes/fde-business/26-Agent开发的核心逻辑.md"
+      },
+      {
+        "no": 27,
+        "title": "多Agent编排",
+        "note": "notes/fde-business/27-多Agent编排.md"
+      },
+      {
+        "no": 28,
+        "title": "权限控制",
+        "note": "notes/fde-business/28-权限控制.md"
+      },
+      {
+        "no": 29,
+        "title": "意图识别",
+        "note": "notes/fde-business/29-意图识别.md"
+      },
+      {
+        "no": 30,
+        "title": "性能优化",
+        "note": "notes/fde-business/30-性能优化.md"
+      },
+      {
+        "no": 31,
+        "title": "成本控制",
+        "note": "notes/fde-business/31-成本控制.md"
+      },
+      {
+        "no": 32,
+        "title": "尾迹",
+        "note": "notes/fde-business/32-尾迹.md"
+      },
+      {
+        "no": 33,
+        "title": "错误处理",
+        "note": "notes/fde-business/33-错误处理.md"
+      },
+      {
+        "no": 34,
+        "title": "数据中台",
+        "note": "notes/fde-business/34-数据中台.md"
+      },
+      {
+        "no": 35,
+        "title": "Text to SQL",
+        "note": "notes/fde-business/35-Text to SQL.md"
+      },
+      {
+        "no": 36,
+        "title": "外接程序",
+        "note": "notes/fde-business/36-外接程序.md"
+      },
+      {
+        "no": 37,
+        "title": "Agent自进化",
+        "note": "notes/fde-business/37-Agent自进化.md"
+      },
+      {
+        "no": 38,
+        "title": "评测指标",
+        "note": "notes/fde-business/38-评测指标.md"
+      },
+      {
+        "no": 39,
+        "title": "工程结构",
+        "note": "notes/fde-business/39-工程结构.md"
+      },
+      {
+        "no": 40,
+        "title": "Agent Server商业授权问题",
+        "note": "notes/fde-business/40-Agent Server商业授权问题.md"
       }
     ]
   },
