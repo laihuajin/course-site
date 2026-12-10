@@ -149,6 +149,28 @@ function renderTOC() {
   if (cur) setTimeout(() => scrollToCourse(cur.course), 50);
 }
 
+/* ---------- 课件内资源链接规范化 ----------
+ * 课件里的图片写法有三种：![](assets/x)、![](NN-章节_assets/y)、<img src="assets/x">。
+ * 浏览器一律按站点根解析会 404，需统一补上 notes/<cid>/ 前缀。
+ */
+function fixAssetUrl(u, base) {
+  u = u.trim();
+  if (/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(u) || u.startsWith('data:') || u.startsWith('#')) return u;
+  if (u.startsWith('notes/')) return u;                       // 已修正过
+  if (u.startsWith('/')) return u.slice(1);                  // /assets/x → assets/x
+  if (u.startsWith('../')) return 'notes/' + u.replace(/^(?:\.\.\/)+/, '');
+  return base + u.replace(/^\.\//, '');                      // assets/x、NN-章节_assets/x
+}
+
+function normalizeAssetLinks(md, base) {
+  // marked 不会解析含空格的路径，补成 <...> 形式后再交给它
+  md = md.replace(/(!\[[^\]]*\]\()([^)\n]*\s[^)\n]*)(\))/g, (m, a, u, c) => a + '<' + u.trim() + '>' + c);
+  // 代码块内容会被 marked 转义成 &lt;img，不会命中下面的规则
+  return marked.parse(md, { breaks: true })
+    .replace(/(<img[^>]*?src=")([^"]+)(")/g, (m, a, u, c) => a + fixAssetUrl(u, base) + c)
+    .replace(/(<a[^>]*?href=")([^"]+)(")/g, (m, a, u, c) => a + fixAssetUrl(u, base) + c);
+}
+
 /* ---------- 阅读页 ---------- */
 async function renderReader(courseId, no) {
   $('tocView').style.display = 'none';
@@ -182,12 +204,7 @@ async function renderReader(courseId, no) {
     if (!res.ok) throw new Error(res.status);
     let md = await res.text();
     const base = ch.note.replace(/[^/]+\.md$/, '');   // 如 notes/python-core/
-    // 修正课件内 assets 相对链接(基于 notes/<cid>/ 解析)
-    md = md.replace(/\]\((assets\/)/g, `](${base}$1`);
-    // 修正 ../ 前缀: md 位于 notes/<cid>/, ../ 即 notes/ (本地IDE看md与站点两边兼容)
-    md = md.replace(/\]\((?:\.\.\/)+/g, '](notes/');
-    md = md.replace(/src="(?:\.\.\/)+/g, 'src="notes/');
-    body.innerHTML = marked.parse(md, { breaks: true });
+    body.innerHTML = normalizeAssetLinks(md, base);
     body.querySelectorAll('pre code').forEach(b => { try { hljs.highlightElement(b); } catch (e) {} });
     window.scrollTo(0, 0);
   } catch (e) {
